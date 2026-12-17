@@ -1,0 +1,176 @@
+.. title: Updates 2026/12/17
+.. slug: updates-2026-12-17
+.. date: 2026-12-17 16:34:00 UTC+13:00
+.. tags: 
+.. status: 
+.. category: 
+.. link: 
+.. description: 
+.. type: text
+.. author: FracPete
+
+A bunch of CVEs that were addressed, lots of little enhancements and some additions.
+
+**Fixes**
+
+* *adams-core:* 
+
+  * Spreadsheet writers now correctly flush their wrappers for streams/writers.
+  * Fixed a layout bug in the GenericObjectEditor, with the about box/properties
+    being squashed at the top.
+  * The *OutlierDetector* transformer now determines the database context if the
+    outlier detection algorithm requires one.
+  * The *BaseRegExpEditor* no longer fails to process the list of expressions
+    when entered manually via the GenericArrayEditor.
+  * Spreadsheet cells with formulas that return values other than boolean or double 
+    no longer lose their formulas.
+
+* *adams-imaging:*
+
+  * The *Rotate* object filter now filters polygons correctly.
+  * The *ImageObjectAnnotator* transformer now applies any annotation check when
+    first displaying the image and its associated annotations.
+
+* *adams-spreadsheet:*
+
+  * The *SpreadSheetInsertColumn* transformer now respects the "forceString" option.
+
+
+**Changes**
+
+* *adams-core:* 
+
+  * The *ParametersFromFileSupporter* interface allows the *DatabaseConnection* 
+    standalone to load its parameters from a .props file instead of storing them in the flow
+  * Added support for the *value* function to spreadsheet formulas, to return either
+    long or double values from cell strings.
+  * The *MapToString* conversion now allows specifying how many spaces to use for indentation
+    of the value. List objects get output one item per line.
+  * Upgraded jclasslocator to 0.0.25
+  * The *classes* and *packages* action of the *adams.core.ClassLister* class now
+    allows outputting the results in other formats by specifying a class (and its
+    options) via the *-format* parameter. The class must be implemented the 
+    adams.data.map.MapToString interface.
+  * The *Launcher* class now allows specifying *auto* for the amount of heap memory 
+    to use, which will use Java's default then.
+  * Switched argparse4j library to eu.tneitzel:argparse4j:1.3.0
+  * Upgraded Flatlaf look'n'feel to 3.8
+  * Upgraded jclipboardhelper to 0.1.4.
+  * Upgraded jfilechooser-bookmarks to 0.1.12.
+  * *adams.flow.FlowRunner* now has the *-remove-breakpoints* option which removes
+    any breakproints in the flow to avoid issues in production.
+
+* *adams-compress:* The *ZIP* and *Tar* transformers now allow stripping an exact
+  string prefix (case-insensitive) from the directory names of the files going 
+  into the archive.
+
+* *adams-event:* Upgraded quartz dependency to 2.5.2 to address CVE-2026-27830.
+* *adams-imaging:* 
+
+  * The *ImageObjectFilter* now allows specifying the index offset when cleaning
+    the indices.
+  * The *PolygonAnnotator* and *PolygonPointAnnotator* now discard polygons that
+    self-intersect.
+
+* *adams-json:* 
+
+  * Upgraded jackson-databind to 2.22.3 to address CVE-2026-54513, CVE-2026-54515, CVE-2026-54515, CVE-2026-91777.
+  * Removed *adams.core.ClassListerJson* as it is superseded by *adams.core.ClassLister*
+    in conjunction with *-format adams.data.map.MapToJson*.
+  * Removed *JsonClassDescriptionProducer* and replaced it with the more generic *ClassDescriptionGenerator*
+    class hierarchy that can cover multiple option-handling architectures (eg ADAMS and WEKA); 
+    the *OptionLister* tool now uses ClassDescriptionGenerator instances for generating the output.
+
+* *adams-meka:* Upgraded Meka to 1.9.9
+* *adams-ml*: The *ClassifierErrors* and *ClassifierErrorsKernelDensityEstimate* actual vs
+  predicted HTML processor plugins now allow pinning the clicked data point.
+* *adams-net:* 
+
+  * The *ParametersFromFileSupporter* interface allows the *IMAPConnection*,
+    *SMBConnection*, *SMTPConnection* and *SSHConnection* standalones to load their 
+    parameters from a .props file instead of storing them in the flow
+  * The *SendEmail* sink, *Email* sendnotification now allow more than one attempt
+    to initialize the SMTP connection.
+  * The *EmlEmailFileReader* can output ReceivedEmail objects now.
+
+* *adams-rats-net:* The *SendEmail* output now allows more than one attempt to
+  initialize the SMTP connection.
+* *adams-redis:* the *ParametersFromFileSupporter* interface allows the *RedisConnection* 
+  standalone to load its parameters from a .props file instead of storing them in the flow
+* *adams-rysnc:* upgraded rsync4j-windows64 to 3.3.0-11 (includes OpenSSH 10.6p2-1)
+* *adams-security:* the *ParametersFromFileSupporter* interface allows *KeyManager* and
+  *TrustManager* standalones to load their parameters from a .props file instead of storing 
+  them in the flow
+* *adams-spectral-2dim-core*: 
+
+  * *RowWiseSpreadSheetSampleDataReader* now allows specifying a manual sample type, which 
+    no longer requires a column with the sample type to be present.
+  * The *SpectrumFileReader* transformer can group spectra by their sample ID now before turning 
+    them into MultiSpectrum objects.
+
+* *adams-spreadsheet:* The *SpreadSheetSetCell* and *SpreadSheetSetHeaderCell* transformers
+  now allow expanding variables in the value string before setting it.
+  It also allows matching column in case-insensitive fashion.
+* *adams-webservice* and *adams-rest*: Upgraded Apache CXF to 3.6.11 and XJC to 3.3.4
+* *adams-weka:* upgraded Weka to 3.9.7-fork-0.0.1
+* *adams-weka* and *adams-weka-lts*: 
+
+  * The *SimpleArffLoader* now implements the *Stoppable* interface.
+  * The *WekaInstanceDumper* now allows specifying the number of decimals to use and
+    offers simple output formats that are faster but only support date/nominal/string/numeric
+    attribute types.
+
+
+**Additions**
+
+* *adams-core:* 
+
+  * Added *LoadVariables* standalone for quickly loading variables eg 
+    from props/json/yaml.
+  * Added the *LogEntryToString* conversion, which allows converting
+    LogEntry data structures into custom strings according to the 
+    specified format.
+  * Added the *ChangeFilterUpdates* and *ChangeRegExps* actor processors.
+  * Added the *Foreground* display type, which forces graphical displays into the foreground.
+
+* *adams-db:* Added the *H2RemoteAccess* standalone to enable remote access to H2 in-memory 
+  instances from other processes.
+* *adams-imaging:* 
+
+  * Added the *SelectIntersectingPolygons* image object filter that can either
+    flag or remove annotations that have a self-intersecting polygon.
+  * Added the *SelfIntersectingPolygons* object annotations check.
+  * Added the *SelfIntersectingPolygons* object finder.
+  * Added conditional plotters for labels, outline and shape of object annotations.
+  * Added the *ObjectLocationComparison* sink, similar to the *CompareObjectLocations*
+    transformer.
+
+* *adams-json*: Add the *JsonWebFlowReader* and *JsonWebFlowWriter* as additional,
+  JSON-based file format.
+
+* *adams-math:* Added the *CenteredMovingAverage* plot processor.
+* *adams-net:* Added the *ReceivedEmailToEmail* conversion.
+* *adams-spectral-2dim-core:* 
+
+  * Added the *SimpleArffSpectrumReader* for extracting spectra from ARFF files.
+  * Added the *RenameReportField* spectrum filter.
+  * Added *CenteredMovingAverageBased* baseline correction, *CenteredMovingAverage* 
+    spectrum filter, *CenteredMovingAverageBased* spectrum smoothing.
+  * Added *SNV* (standard normal variate) spectrum filter.
+  * Added the *GetSpectrumFormat* and *SetSpectrumFormat* transformers for retrieving
+    and updating a spectrum's format.
+  * Added the *UpdateReportField*, *UpdateSampleID* and *UpdateSampleType* spectrum filter.
+
+* *adams-spreadsheet:* Added the *NonMissing*, *NonZero* and *Zero* column and
+  row statistic plugins.
+* *adams-visualstats:* Added paintlet *CenteredMovingAveragePaintlet* and *CenteredMovingAverage*
+  scatterplot overlay.
+
+* *adams-weka* and *adams-weka-lts*: 
+
+  * Added the *SNV* (standard normal variate) filter.
+  * Added the *BoxCoxTargetClassifier* that applies the Box-Cox transform to the
+    target attribute.
+
+Have a good Xmas and that your systems and data is safe from AgenticAI-fueled hacks!
+
