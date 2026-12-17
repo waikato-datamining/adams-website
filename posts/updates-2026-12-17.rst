@@ -172,5 +172,5 @@ A bunch of CVEs that were addressed, lots of little enhancements and some additi
   * Added the *BoxCoxTargetClassifier* that applies the Box-Cox transform to the
     target attribute.
 
-Have a good Xmas and that your systems and data is safe from AgenticAI-fueled hacks!
+Have a good Xmas and that your systems and data are safe from AgenticAI-fueled hacks!
 
